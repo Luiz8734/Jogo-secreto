@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Jogo do Número Secreto</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+  
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Jogo do Número Secreto</h1>
+        <p>Digite um número entre 1 e 10</p>
+        <input type="number" id="chute" min="1" max="10">
+        <button onclick="verificarChute()">Enviar</button>
+        <p id="mensagem"></p>
+    </div>
+
+    <script>
+        let numeroSecreto = Math.floor(Math.random() * 10) + 1;
+        let tentativas = 1;
+
+        function verificarChute() {
+            let chute = Number(document.getElementById("chute").value);
+            let mensagem = document.getElementById("mensagem");
+
+            if (chute < 1 || chute > 10) {
+                mensagem.textContent = "⚠️ Digite um número entre 1 e 10!";
+                return;
+            }
+
+            if (chute === numeroSecreto) {
+                mensagem.textContent = `🎉 Parabéns! Você acertou com ${tentativas} tentativa(s)!`;
+            } else if (chute > numeroSecreto) {
+                mensagem.textContent = `⬇️ O número secreto é menor que ${chute}`;
+                tentativas++;
+            } else {
+                mensagem.textContent = `⬆️ O número secreto é maior que ${chute}`;
+                tentativas++;
+            }
+
+            document.getElementById("chute").value = "";
+        }
+    </script>
+</body>
+</html>
